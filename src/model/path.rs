@@ -90,7 +90,7 @@ mod tests {
 	use super::PathBytes;
 
 	#[derive(Debug, Clone, PartialEq, Eq, DeriveEntityModel)]
-	#[sea_orm(table_name = "media_library")]
+	#[sea_orm(table_name = "paths")]
 	pub struct Model {
 		#[sea_orm(primary_key, auto_increment = false)]
 		id: u8,
