@@ -5,7 +5,9 @@ use core::time::Duration;
 use sea_orm::sea_query::{ArrayType, Nullable, ValueType, ValueTypeErr};
 use sea_orm::{ColIdx, ColumnType, QueryResult, TryGetError, TryGetable, Value};
 
-type SeaOrmRepr = u64;
+// "u64 unsupported by sqlx-sqlite", so use i64 as the bit representation
+type SeaOrmRepr = i64;
+type DurationRepr = u64;
 
 /// Wrapper around [Duration] to store a number of seconds
 ///
@@ -32,6 +34,7 @@ impl From<Seconds> for Duration {
 impl ValueType for Seconds {
 	fn try_from(v: Value) -> Result<Self, ValueTypeErr> {
 		<SeaOrmRepr as ValueType>::try_from(v)
+			.map(|i| DurationRepr::from_ne_bytes(i.to_ne_bytes()))
 			.map(Duration::from_secs)
 			.map(Self)
 	}
@@ -58,6 +61,7 @@ impl From<Seconds> for Value {
 impl TryGetable for Seconds {
 	fn try_get_by<I: ColIdx>(res: &QueryResult, index: I) -> Result<Self, TryGetError> {
 		SeaOrmRepr::try_get_by(res, index)
+			.map(|i| DurationRepr::from_ne_bytes(i.to_ne_bytes()))
 			.map(Duration::from_secs)
 			.map(Self)
 	}
