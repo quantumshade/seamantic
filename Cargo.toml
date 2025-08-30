@@ -1,23 +1,18 @@
-[package]
-name = "seamantic"
-version = "0.0.3"
+[workspace]
+members = ["seamantic"]
+resolver = "2"
 
-categories = []
-description = "A library to enhance SeaORM"
-repository = "https://github.com/QuantumShade/seamantic"
-
+[workspace.package]
 authors = []
 edition = "2024"
 license-file = "LICENSE.md"
-resolver = "2"
 rust-version = "1.85.0"
 
-[lints.rust]
+[workspace.lints.rust]
 arithmetic_overflow = "forbid"
-missing_docs = "forbid"
 unsafe_code = "forbid"
 
-[lints.clippy]
+[workspace.lints.clippy]
 arithmetic_side_effects = "forbid"
 as_conversions = "forbid"
 checked_conversions = "forbid"
@@ -37,31 +32,10 @@ opt-level = 3
 overflow-checks = true
 strip = "debuginfo"
 
-[[example]]
-name = "migrations"
-path = "examples/migrations/main.rs"
-required-features = ["sqlite"]
+[workspace.dependencies]
+sea-orm = { version = "2.0.0-rc.5", default-features = false }
+sea-orm-migration = { version = "2.0.0-rc.5", default-features = false }
 
-[features]
-default = []
-serde = ["dep:serde"]
-sqlite = ["sea-orm-migration/sqlx-sqlite"]
-
-[dependencies]
-sea-orm = { version = "^1", default-features = false }
-sea-orm-migration = { version = "^1", default-features = false }
-
-serde = { version = "^1", default-features = false, features = [
-	"derive",
-	"std",
-], optional = true }
-
-[dev-dependencies]
-sea-orm-migration = { version = "^1", default-features = false, features = [
-	"runtime-tokio-rustls",
-] }
+serde = { version = "^1", default-features = false }
 serde_test = { version = "^1", default-features = false }
-tokio = { version = "^1", default-features = false, features = [
-	"rt",
-	"macros",
-] }
+tokio = { version = "^1", default-features = false }
