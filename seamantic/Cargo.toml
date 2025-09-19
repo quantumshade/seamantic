@@ -1,6 +1,6 @@
 [package]
 name = "seamantic"
-version = "0.0.4"
+version = "0.0.5"
 
 categories = []
 description = "A library to enhance SeaORM"
@@ -10,6 +10,10 @@ authors.workspace = true
 edition.workspace = true
 license-file.workspace = true
 rust-version.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
 
 [lints]
 workspace = true

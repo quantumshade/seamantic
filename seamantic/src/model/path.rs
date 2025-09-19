@@ -89,6 +89,7 @@ mod tests {
 
 	use super::PathBytes;
 
+	#[allow(dead_code)]
 	#[derive(Debug, Clone, PartialEq, Eq, DeriveEntityModel)]
 	#[sea_orm(table_name = "paths")]
 	pub struct Model {
@@ -100,6 +101,7 @@ mod tests {
 
 	impl ActiveModelBehavior for ActiveModel {}
 
+	#[allow(dead_code)]
 	#[derive(Debug, EnumIter, DeriveRelation)]
 	pub enum Relation {}
 }

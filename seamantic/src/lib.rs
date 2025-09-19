@@ -1,5 +1,7 @@
 //! A library for enhacing SeaORM
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 pub use sea_orm;
 pub use sea_orm_migration;
 
