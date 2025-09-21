@@ -1,6 +1,6 @@
 [package]
 name = "seamantic"
-version = "0.0.5"
+version = "0.0.6"
 
 categories = []
 description = "A library to enhance SeaORM"
