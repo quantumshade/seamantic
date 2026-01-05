@@ -1,18 +1,19 @@
 [workspace]
-members = ["seamantic"]
 resolver = "2"
+members = ["seamantic"]
 
 [workspace.package]
-authors = []
 edition = "2024"
-license-file = "LICENSE.md"
 rust-version = "1.85.0"
+license-file = "LICENSE.md"
 
-[workspace.lints.rust]
-arithmetic_overflow = "forbid"
-missing_docs = "forbid"
-unsafe_code = "forbid"
-unused_doc_comments = "forbid"
+[workspace.dependencies]
+sea-orm = { version = "2.0.0-rc.27", default-features = false }
+sea-orm-migration = { version = "2.0.0-rc.27", default-features = false }
+seamantic = { path = "seamantic", version = "0.0.11", default-features = false }
+serde = { version = "^1", default-features = false }
+serde_test = { version = "^1", default-features = false }
+tokio = { version = "^1", default-features = false }
 
 [workspace.lints.clippy]
 arithmetic_side_effects = "forbid"
@@ -24,20 +25,18 @@ indexing_slicing = "forbid"
 integer_division = "forbid"
 integer_division_remainder_used = "forbid"
 transmute_undefined_repr = "forbid"
-unchecked_duration_subtraction = "forbid"
+unchecked_time_subtraction = "forbid"
 unwrap_used = "forbid"
 
+[workspace.lints.rust]
+arithmetic_overflow = "forbid"
+missing_docs = "forbid"
+unsafe_code = "forbid"
+unused_doc_comments = "forbid"
+
 [profile.release]
-codegen-units = 1
-lto = "fat"
 opt-level = 3
-overflow-checks = true
 strip = "debuginfo"
-
-[workspace.dependencies]
-sea-orm = { version = "2.0.0-rc.17", default-features = false }
-sea-orm-migration = { version = "2.0.0-rc.17", default-features = false }
-
-serde = { version = "^1", default-features = false }
-serde_test = { version = "^1", default-features = false }
-tokio = { version = "^1", default-features = false }
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

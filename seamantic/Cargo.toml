@@ -1,41 +1,37 @@
 [package]
 name = "seamantic"
-version = "0.0.10"
-
-categories = []
+version = "0.0.11"
+edition.workspace = true
+rust-version.workspace = true
 description = "A library to enhance SeaORM"
 repository = "https://github.com/QuantumShade/seamantic"
-
-authors.workspace = true
-edition.workspace = true
 license-file.workspace = true
-rust-version.workspace = true
+categories = []
 
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
-
-[lints]
-workspace = true
 
 [[example]]
 name = "migrations"
 path = "examples/migrations/main.rs"
 required-features = ["sqlite"]
 
-[features]
-default = []
-serde = ["dep:serde"]
-sqlite = ["sea-orm-migration/sqlx-sqlite"]
-
 [dependencies]
 sea-orm = { workspace = true }
 sea-orm-migration = { workspace = true }
-
 serde = { workspace = true, features = ["derive", "std"], optional = true }
 
 [dev-dependencies]
 sea-orm = { workspace = true, features = ["entity-registry", "schema-sync"] }
 sea-orm-migration = { workspace = true, features = ["runtime-tokio-rustls"] }
 serde_test = { workspace = true }
-tokio = { workspace = true, features = ["rt", "macros"] }
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[features]
+default = []
+serde = ["dep:serde"]
+sqlite = ["sea-orm-migration/sqlx-sqlite"]
+
+[lints]
+workspace = true
