@@ -21,7 +21,7 @@ use sea_orm_migration::sea_query::{ColumnDef, IntoIden};
 ///     #[derive(Debug, Clone, DeriveEntityModel)]
 ///     #[sea_orm(table_name = "rowid_test")]
 ///     pub struct Model {
-///         #[sea_orm(column_type = "Integer", primary_key, nullable, auto_increment = false)]
+///         #[sea_orm(primary_key, auto_increment = false)]
 ///         id: Id<Model>,
 ///     }
 ///     impl ActiveModelBehavior for ActiveModel {}
@@ -77,7 +77,7 @@ mod entity_tests {
 		#[derive(Debug, Clone, DeriveEntityModel)]
 		#[sea_orm(table_name = "rowid_test")]
 		pub struct Model {
-			#[sea_orm(column_type = "Integer", primary_key, nullable, auto_increment = false)]
+			#[sea_orm(primary_key, auto_increment = false)]
 			id: Id<Model>,
 		}
 		impl ActiveModelBehavior for ActiveModel {}

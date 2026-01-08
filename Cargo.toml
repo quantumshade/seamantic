@@ -10,7 +10,7 @@ license-file = "LICENSE.md"
 [workspace.dependencies]
 sea-orm = { version = "2.0.0-rc.27", default-features = false }
 sea-orm-migration = { version = "2.0.0-rc.27", default-features = false }
-seamantic = { path = "seamantic", version = "0.0.11", default-features = false }
+seamantic = { path = "seamantic", version = "=0.0.12", default-features = false }
 serde = { version = "^1", default-features = false }
 serde_test = { version = "^1", default-features = false }
 tokio = { version = "^1", default-features = false }
