@@ -3,14 +3,17 @@ resolver = "2"
 members = ["seamantic"]
 
 [workspace.package]
-edition = "2024"
-rust-version = "1.85.0"
 license-file = "LICENSE.md"
 
+edition = "2024"
+rust-version = "1.88.0"
+
 [workspace.dependencies]
-sea-orm = { version = "2.0.0-rc.27", default-features = false }
-sea-orm-migration = { version = "2.0.0-rc.27", default-features = false }
-seamantic = { path = "seamantic", version = "=0.0.12", default-features = false }
+seamantic = { path = "seamantic", version = "=0.0.13", default-features = false }
+
+sea-orm = { version = "=2.0.0-rc.38", default-features = false }
+sea-orm-migration = { version = "=2.0.0-rc.38", default-features = false }
+
 serde = { version = "^1", default-features = false }
 serde_test = { version = "^1", default-features = false }
 tokio = { version = "^1", default-features = false }
