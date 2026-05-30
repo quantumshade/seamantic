@@ -1,6 +1,6 @@
 [package]
 name = "seamantic"
-version = "0.0.13"
+version = "0.0.14"
 license-file.workspace = true
 
 description = "A library to enhance SeaORM"
